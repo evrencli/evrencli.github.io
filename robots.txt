@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://evrencli.github.io/sitemap.xml

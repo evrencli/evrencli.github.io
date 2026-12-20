@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://evrencli.github.io/tr/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://evrencli.github.io/tr/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://evrencli.github.io/en/" />
+<changefreq>weekly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://evrencli.github.io/en/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://evrencli.github.io/tr/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://evrencli.github.io/en/" />
+<changefreq>weekly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://evrencli.github.io/tr/features/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://evrencli.github.io/tr/features/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://evrencli.github.io/en/features/" />
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://evrencli.github.io/en/features/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://evrencli.github.io/tr/features/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://evrencli.github.io/en/features/" />
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+</urlset>

@@ -1,0 +1,170 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:00.850
+[VoiceOver] Şifre.
+
+00:00:01.070 --> 00:00:02.700
+[VoiceOver] Aç veya kapat düğmesi.
+
+00:00:02.900 --> 00:00:03.750
+[VoiceOver] Düğme.
+
+00:00:03.883 --> 00:00:04.883
+[Mert] Hangi düğme bu?
+
+00:00:05.683 --> 00:00:09.883
+[Anlatıcı] Mert yazılım geliştirici. Görme engelli;
+ekran okuyucuyla çalışıyor.
+
+00:00:10.183 --> 00:00:14.183
+[Anlatıcı] Bugün işini evren'e sesle anlatacak.
+
+00:00:16.844 --> 00:00:21.644
+[evren] Sesli mod açık. Konuşabilirsiniz;
+Kontrol R dinlemeyi duraklatır.
+
+00:00:22.565 --> 00:00:23.365
+[dinleme başladı sesi]
+
+00:00:24.024 --> 00:00:27.874
+[Mert] Kayıt formundaki düğmelerin
+ekran okuyucu etiketleri eksik.
+
+00:00:27.974 --> 00:00:32.924
+[Mert] İki alt ajanla çalış: biri formu tarasın,
+diğeri test yazsın.
+
+00:00:33.124 --> 00:00:36.524
+[Mert] Sonra etiketleri ekleyip
+testleri çalıştır.
+
+00:00:37.753 --> 00:00:38.553
+[konuşma alındı sesi]
+
+00:00:39.469 --> 00:00:40.569
+[evren] Çalışıyorum.
+
+00:00:44.434 --> 00:00:51.134
+[evren] Form düğmelerini tara ve
+Düğme etiketi testleri yaz ajanları başladı.
+
+00:00:51.473 --> 00:00:55.073
+[Anlatıcı] İş ikiye bölündü: biri formu tarıyor,
+diğeri testi yazıyor.
+
+00:00:58.572 --> 00:01:01.172
+[evren] Düğme etiketi testleri yaz ajanı soruyor.
+
+00:01:01.372 --> 00:01:03.172
+[evren] Dosya değişikliği.
+
+00:01:03.372 --> 00:01:07.372
+[evren] Yaz: test erisilebilir ad Python dosyası.
+
+00:01:07.572 --> 00:01:09.772
+[evren] Onaylıyor musunuz?
+
+00:01:09.972 --> 00:01:14.072
+[evren] Evet, hayır ya da hep izin ver deyin.
+
+00:01:15.054 --> 00:01:15.854
+[dinleme başladı sesi]
+
+00:01:17.012 --> 00:01:18.312
+[Mert] Evet.
+
+00:01:18.501 --> 00:01:19.051
+[konuşma alındı sesi]
+
+00:01:19.060 --> 00:01:20.260
+[evren] Onaylandı.
+
+00:01:22.760 --> 00:01:25.160
+[evren] Düğme etiketi testleri yaz ajanı soruyor.
+
+00:01:25.360 --> 00:01:26.840
+[evren] Komut çalıştırma.
+
+00:01:28.638 --> 00:01:29.438
+[dinleme başladı sesi]
+
+00:01:30.599 --> 00:01:32.299
+[Mert] Hep izin ver.
+
+00:01:32.945 --> 00:01:33.445
+[konuşma alındı sesi]
+
+00:01:33.502 --> 00:01:34.502
+[evren] Hep izin verildi.
+
+00:01:36.967 --> 00:01:38.967
+[Anlatıcı] Test eksik etiketleri yakaladı.
+
+00:01:51.623 --> 00:01:52.873
+[evren] Tamam, bitti.
+
+00:01:54.823 --> 00:01:58.723
+[evren] index HTML dosyasında bu üç düğmeye
+etiket ekledim:
+
+00:01:58.773 --> 00:02:04.023
+[evren] kapat düğmesine "Kapat", şifre göster
+düğmesine "Şifreyi göster",
+
+00:02:04.073 --> 00:02:06.623
+[evren] gönder düğmesine de "Kayıt ol".
+
+00:02:09.369 --> 00:02:14.269
+[evren] İzin modu bypass.
+Dikkat, araçlar onaysız çalışır.
+
+00:02:15.118 --> 00:02:15.918
+[dinleme başladı sesi]
+
+00:02:17.089 --> 00:02:20.689
+[Mert] Değişiklikleri commit'le ve gönder.
+
+00:02:21.083 --> 00:02:21.683
+[konuşma alındı sesi]
+
+00:02:21.777 --> 00:02:22.877
+[evren] Çalışıyorum.
+
+00:02:25.925 --> 00:02:28.825
+[evren] Dikkat: uzak depoya gönderme.
+
+00:02:29.025 --> 00:02:30.545
+[evren] Komut çalıştırma.
+
+00:02:32.317 --> 00:02:33.117
+[dinleme başladı sesi]
+
+00:02:34.415 --> 00:02:35.715
+[Mert] Hayır.
+
+00:02:36.012 --> 00:02:36.562
+[konuşma alındı sesi]
+
+00:02:36.955 --> 00:02:37.705
+[evren] Reddedildi.
+
+00:02:37.955 --> 00:02:39.355
+[evren] Nasıl devam edeyim?
+
+00:02:39.641 --> 00:02:41.641
+[Anlatıcı] Tehlikeli komut her modda sorulur;
+
+00:02:41.691 --> 00:02:43.741
+[Anlatıcı] beğenmezsen tek komutla geri alırsın.
+
+00:02:44.283 --> 00:02:44.983
+[VoiceOver] Şifre.
+
+00:02:45.083 --> 00:02:47.983
+[VoiceOver] Şifreyi göster. Aç veya kapat düğmesi.
+
+00:02:48.133 --> 00:02:49.533
+[VoiceOver] Kayıt ol. Düğme.
+
+00:02:53.533 --> 00:02:57.333
+[Anlatıcı] evren. Söyle, onayla, dinle.
