@@ -1,0 +1,238 @@
+# EVREN CLI
+
+> A single Rust-built binary that runs in your terminal as an AI coding agent. Voice mode, parallel subagents, permission modes and sandboxing, sessions and undo, headless JSON output. Free download for macOS, Linux and Windows.
+
+Version: 0.2.0-alpha.9.3 (alpha). EVREN CLI • independent community project. It is not an official client published by SSYZ or EVREN.
+
+## Install
+
+- macOS, Linux: `curl -fsSL https://evrencli.github.io/install.sh | sh`
+- Windows (PowerShell): `irm https://evrencli.github.io/install.ps1 | iex`
+
+## Downloads
+
+- [evren-0.2.0-alpha.9.3-aarch64-apple-darwin.pkg](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-apple-darwin.pkg): macOS, Apple Silicon, Package (.pkg)
+- [evren-0.2.0-alpha.9.3-aarch64-apple-darwin.tar.gz](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-apple-darwin.tar.gz): macOS, Apple Silicon, Archive (.tar.gz)
+- [evren-0.2.0-alpha.9.3-x86_64-apple-darwin.pkg](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-apple-darwin.pkg): macOS, Intel, Package (.pkg)
+- [evren-0.2.0-alpha.9.3-x86_64-apple-darwin.tar.gz](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-apple-darwin.tar.gz): macOS, Intel, Archive (.tar.gz)
+- [evren-0.2.0-alpha.9.3-x86_64-unknown-linux-gnu.deb](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-unknown-linux-gnu.deb): Linux, x86_64 (Intel/AMD), Debian/Ubuntu (.deb)
+- [evren-0.2.0-alpha.9.3-x86_64-unknown-linux-gnu.tar.gz](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-unknown-linux-gnu.tar.gz): Linux, x86_64 (Intel/AMD), Archive (.tar.gz)
+- [evren-0.2.0-alpha.9.3-aarch64-unknown-linux-gnu.deb](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-unknown-linux-gnu.deb): Linux, ARM64 (aarch64), Debian/Ubuntu (.deb)
+- [evren-0.2.0-alpha.9.3-aarch64-unknown-linux-gnu.tar.gz](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-unknown-linux-gnu.tar.gz): Linux, ARM64 (aarch64), Archive (.tar.gz)
+- [evren-0.2.0-alpha.9.3-x86_64-pc-windows-msvc.msi](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-pc-windows-msvc.msi): Windows, x64 (Intel/AMD), Installer (.msi)
+- [evren-0.2.0-alpha.9.3-x86_64-pc-windows-msvc.zip](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-x86_64-pc-windows-msvc.zip): Windows, x64 (Intel/AMD), Archive (.zip)
+- [evren-0.2.0-alpha.9.3-aarch64-pc-windows-msvc.msi](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-pc-windows-msvc.msi): Windows, ARM64 (experimental: not tried on a real ARM device), Installer (.msi)
+- [evren-0.2.0-alpha.9.3-aarch64-pc-windows-msvc.zip](https://github.com/evrencli/evrencli/releases/latest/download/evren-0.2.0-alpha.9.3-aarch64-pc-windows-msvc.zip): Windows, ARM64 (experimental: not tried on a real ARM device), Archive (.zip)
+- [SHA256SUMS.txt](https://github.com/evrencli/evrencli/releases/latest/download/SHA256SUMS.txt)
+
+## Pages
+
+- [EVREN CLI — Terminalde yapay zekâ kodlama ajanı](https://evrencli.github.io/tr/)
+- [Özellik kataloğu](https://evrencli.github.io/tr/features/)
+- [EVREN CLI — An AI coding agent for your terminal](https://evrencli.github.io/en/)
+- [Feature catalog](https://evrencli.github.io/en/features/)
+- [GitHub](https://github.com/evrencli/evrencli)
+
+## FAQ
+
+### Which systems does it run on?
+
+This alpha release has packages for macOS 11+ (Apple Silicon, Intel), Linux (x86_64, ARM64; glibc 2.30+: Debian 11+, Ubuntu 20.04+, Fedora) and Windows (x64; ARM64 is experimental).
+
+### Do I need Node, Python or any other program?
+
+No. evren is a single binary. Install it with the one-line command, a package, or the installer in the portable archive (`install.sh`; `install.ps1` on Windows).
+
+### Where do I download it?
+
+From GitHub Releases (github.com/evrencli/evrencli/releases). The Download section on this page links to the same files. Check the file against `SHA256SUMS.txt` before installing; packages are unsigned.
+
+### How do I uninstall it?
+
+On Windows, remove the .msi from Settings › Apps, and a one-line or archive install with `install.ps1 -Uninstall`. For the macOS/Linux archive install, `sh install.sh --uninstall`; for the Linux package, `sudo apt remove evren`; for the macOS package, `sudo sh /usr/local/share/evren/uninstall.sh`. Uninstallers leave ~/.evren and the key in your keychain alone; run `evren logout` first if you want.
+
+### Where is my API key stored?
+
+In your OS keychain: macOS Keychain, Windows Credential Manager, Linux Secret Service. It is never written in plain text to the config file or disk, and never logged. Without a keychain it is kept in memory for the open session only. If `EVREN_LLM_API_KEY` is set, it always takes precedence.
+
+### Do secrets in command output reach the model?
+
+API keys and known secret patterns (GitHub, AWS, Slack, GitLab tokens, sk- keys, private key blocks) in tool and `!command` output are replaced with [GİZLİ] before they reach the model, the session log or the screen. This is best-effort protection; it will not catch every secret.
+
+### Is there telemetry? What data goes where?
+
+There is no telemetry. Your prompts, files that are read, command output and EVREN.md content are sent to the EVREN API. Session files under ~/.evren/sessions are plain text; do not use it on projects whose code you cannot share.
+
+### Does my key leak into child processes?
+
+No. The key is not passed to bash, hook or MCP processes. Environment variables whose names contain KEY, TOKEN, SECRET, PASSWORD and similar are also removed from child processes.
+
+### Will evren change files without asking?
+
+In the default `default` mode every file write and command is confirmed through an approval card that shows the change as a diff. `accept-edits` applies in-project edits automatically and asks for commands. `plan` only reads. `bypass` runs without approval, but dangerous commands are still confirmed.
+
+### Which commands are always confirmed?
+
+Recursive deletes, sudo, nested shells, eval/source, remote curl/wget/ssh, git push / reset --hard / clean, package publishing, disk operations, crontab and similar always ask, in every mode. In headless mode they cannot be asked, so they are denied.
+
+### What does the sandbox do?
+
+The bash tool and `!command` run inside seatbelt on macOS and bubblewrap on Linux. Writes are limited to the project root and temp folders; folders like ~/.ssh and ~/.aws cannot be read; network is off by default. Windows has no sandbox.
+
+### How do I undo a change?
+
+`/undo` restores the file changes of the last turn and `/diff` shows the difference. It also works after resuming a session. Effects of bash commands are not undone.
+
+### Can I work without a keyboard?
+
+`evren --sesli`, or `/sesli on` inside a session, turns on voice chat: evren listens, sends your request when you stop talking and reads the answer aloud. Approval questions are spoken too, and replies like “evet” (yes), “hayır” (no) or “hep izin ver” (always allow) are understood. It was designed for people with visual impairments.
+
+### What does voice mode need?
+
+A microphone and an EVREN API key. Every utterance and every spoken answer uses credits. On macOS your terminal app needs microphone access; on Linux, dictation uses ALSA.
+
+### Does audio ever play on its own?
+
+No. Spoken answers only play with `/oku on` or while voice chat is on; Esc stops playback. When you dictate with Ctrl+R in the full interface, the text is not sent automatically, so you can edit it first.
+
+### What is a subagent?
+
+The agent hands a piece of work to a subagent with its own context through the task tool. There are two built-in kinds: general (all tools) and explore (read-only). Tasks in the same reply run in parallel.
+
+### Can subagents bypass permissions?
+
+No. A subagent runs with the parent session's permission mode and rules; actions that need approval come to the main screen with an [agent#N] prefix and are asked one by one. Its usage is added to the main counter.
+
+### Can I define my own subagent?
+
+Yes: in ~/.evren/agents/<name>.md or .evren/agents/<name>.md, with name and description required and tools and model optional. `/agents` lists the defined subagents.
+
+### How do I see what I am spending?
+
+Usage is transparent: after every answer the status line shows tokens, cache ratio and estimated credits. `/cost` gives request count, input/output/reasoning tokens, per-model breakdown and account quota; `evren quota` prints the quota as JSON. The exact amount is what the server charges.
+
+### Can I cap my spending?
+
+Yes. The [budget] section in config.toml sets per-task token, per-task credit and per-session credit limits; the task stops when a limit is reached. There are no limits by default.
+
+### What works offline?
+
+Anything that needs a model call connects to the EVREN API. `evren doctor`, `evren models`, `evren init` and `evren sessions` stay off the network. Key validation and the live model list use free endpoints and spend no credits.
+
+### What else does evren connect to?
+
+The EVREN API and, if configured, the update address. Network is off by default inside the command sandbox. Reading a web page (`web_fetch`) asks for permission per domain; web search is off by default. MCP servers are only the ones you define.
+
+### Is evren an official EVREN product?
+
+No. EVREN CLI is an independent community project. It is not an official client published by SSYZ or EVREN.
+
+### Which models does it use?
+
+The built-in catalogue includes deepseek-v4.1-flash (default), qwen3.8-flash-next, gemma-4-31b and glm-5.3. `evren models` lists them; pick one with the `-m` flag or `/model`.
+
+### Is it paid? What is the licence?
+
+evren is free to download and use: compiled releases are distributed under a “free to use, all rights reserved” licence (LICENSE.txt on GitHub). Model calls spend credit from your own EVREN API account.
+
+## Sık sorulan sorular
+
+### Hangi sistemlerde çalışır?
+
+Bu alfa sürümünde macOS 11+ (Apple Silicon, Intel), Linux (x86_64, ARM64; glibc 2.30+: Debian 11+, Ubuntu 20.04+, Fedora) ve Windows (x64; ARM64 deneysel) için paket var.
+
+### Node, Python ya da başka bir program gerekir mi?
+
+Hayır. evren tek bir ikilidir. Tek satırlık komutla, paketle ya da taşınabilir arşivdeki kurucuyla (`install.sh`, Windows'ta `install.ps1`) kurulur.
+
+### Nereden indiririm?
+
+GitHub Releases sayfasından (github.com/evrencli/evrencli/releases). Bu sayfadaki Kurulum bölümü de aynı dosyalara bağlanır. Kurmadan önce dosyayı `SHA256SUMS.txt` ile doğrulayın; paketler imzasızdır.
+
+### Nasıl kaldırırım?
+
+Windows'ta .msi kurulumu Ayarlar › Uygulamalar'dan, tek satırlık ya da arşiv kurulumu `install.ps1 -Uninstall` ile kaldırılır. macOS/Linux arşiv kurulumunda `sh install.sh --uninstall`, Linux paketinde `sudo apt remove evren`, macOS paketinde `sudo sh /usr/local/share/evren/uninstall.sh`. Kaldırıcılar ~/.evren dizinine ve kasadaki anahtara dokunmaz; isterseniz önce `evren logout` çalıştırın.
+
+### API anahtarım nerede saklanır?
+
+İşletim sistemi kasasında: macOS Anahtar Zinciri, Windows Kimlik Bilgisi Yöneticisi, Linux Secret Service. Ayar dosyasına ya da diske düz metin olarak yazılmaz, loglanmaz. Kasa yoksa anahtar yalnız açık oturum boyunca bellekte tutulur. `EVREN_LLM_API_KEY` tanımlıysa her zaman önceliklidir.
+
+### Komut çıktılarındaki sırlar modele gider mi?
+
+Araç ve `!komut` çıktılarındaki API anahtarı ve bilinen sır kalıpları (GitHub, AWS, Slack, GitLab belirteçleri, sk- anahtarları, özel anahtar blokları) modele, oturum kaydına ve ekrana gitmeden önce [GİZLİ] ile değiştirilir. Bu en iyi çaba korumasıdır; her sırrı yakalamaz.
+
+### Telemetri var mı? Hangi veriler nereye gider?
+
+Telemetri yoktur. İstemleriniz, okunan dosyalar, komut çıktıları ve EVREN.md içeriği EVREN API'ye gönderilir. Oturum dosyaları ~/.evren/sessions altında düz metindir; paylaşamayacağınız kod içeren projelerde kullanmayın.
+
+### Anahtarım alt süreçlere geçer mi?
+
+Hayır. Anahtar bash, hook ve MCP süreçlerine aktarılmaz. Adında KEY, TOKEN, SECRET, PASSWORD gibi ifadeler geçen ortam değişkenleri de alt süreçlerden temizlenir.
+
+### evren benden habersiz dosya değiştirir mi?
+
+Varsayılan `default` modunda her dosya yazma ve komut, değişikliği diff olarak gösteren bir onay kartıyla sorulur. `accept-edits` proje içi düzenlemeleri otomatik yapar, komutları sorar. `plan` yalnız okur. `bypass` onaysız çalışır; tehlikeli komutlar orada da sorulur.
+
+### Hangi komutlar her zaman sorulur?
+
+Özyinelemeli silme, sudo, iç içe kabuk, eval/source, uzak curl/wget/ssh, git push / reset --hard / clean, paket yayınlama, disk işlemleri, crontab ve benzerleri her modda onay ister. Başsız modda sorulamadıkları için reddedilir.
+
+### Sandbox ne yapar?
+
+bash aracı ve `!komut` macOS'ta seatbelt, Linux'ta bubblewrap sandbox'ında çalışır. Yazma proje kökü ve geçici dizinlerle sınırlıdır; ~/.ssh, ~/.aws gibi dizinler okunamaz; ağ varsayılan kapalıdır. Windows'ta sandbox yoktur.
+
+### Bir değişikliği nasıl geri alırım?
+
+`/undo` son turun dosya değişikliklerini geri yükler, `/diff` farkı gösterir. Oturumu devam ettirdikten sonra da çalışır. bash komutlarının etkileri geri alınmaz.
+
+### Klavye kullanmadan çalışabilir miyim?
+
+`evren --sesli` ya da oturumda `/sesli on` sesli sohbet modunu açar: evren dinler, susunca isteği gönderir ve yanıtı seslendirir. Onay soruları da sesli sorulur; “evet”, “hayır”, “hep izin ver” gibi yanıtlar anlaşılır. Görme güçlüğü olan kullanıcılar için tasarlandı.
+
+### Sesli mod ne gerektirir?
+
+Bir mikrofon ve EVREN API anahtarı. Her konuşma ve her sesli yanıt kredi harcar. macOS'ta terminal uygulamasına mikrofon izni gerekir; Linux'ta sesle yazma için ALSA kullanılır.
+
+### Ses kendiliğinden çalar mı?
+
+Hayır. Sesli yanıt yalnız `/oku on` ya da sesli sohbet modu açıkken çalar; Esc çalan sesi keser. Tam arayüzde Ctrl+R ile sesle yazdığınızda metin kendiliğinden gönderilmez, önce düzenleyebilirsiniz.
+
+### Alt ajan nedir?
+
+Ajan bir işi task aracıyla kendi bağlamı olan bir alt ajana devreder. Yerleşik iki tür vardır: general (tüm araçlar) ve explore (salt okuma). Aynı yanıttaki görevler paralel çalışır.
+
+### Alt ajanlar izinleri aşabilir mi?
+
+Hayır. Alt ajan ana oturumun izin modu ve kurallarıyla çalışır; onay gereken işlemler ana ekrana [ajan#N] önekiyle gelir ve sırayla sorulur. Kullanımı ana sayaca eklenir.
+
+### Kendi alt ajanımı tanımlayabilir miyim?
+
+Evet: ~/.evren/agents/<ad>.md ya da .evren/agents/<ad>.md dosyasında name ve description zorunlu, tools ve model isteğe bağlı. `/agents` tanımlı alt ajanları listeler.
+
+### Ne kadar harcadığımı nasıl görürüm?
+
+Kullanım şeffaftır: durum satırı her yanıttan sonra token, önbellek oranı ve tahmini krediyi gösterir. `/cost` istek sayısını, girdi/çıktı/düşünme tokenlarını, model kırılımını ve hesap kotasını verir; `evren quota` kotayı JSON olarak yazar. Kesin tutar sunucunun hesabıdır.
+
+### Harcamaya sınır koyabilir miyim?
+
+Evet. config.toml'daki [budget] bölümüyle görev başına token, görev başına ve oturum başına kredi sınırı tanımlanır; sınır dolunca görev durur. Varsayılan olarak sınır yoktur.
+
+### İnternetsiz ne çalışır?
+
+Model çağrısı gereken her şey EVREN API'ye bağlanır. `evren doctor`, `evren models`, `evren init` ve `evren sessions` ağa çıkmaz. Anahtar doğrulama ve canlı model listesi ücretsiz uçları kullanır, kredi harcamaz.
+
+### evren başka nerelere bağlanır?
+
+EVREN API'ye ve yapılandırılmışsa güncelleme adresine. Komut sandbox'ında ağ varsayılan kapalıdır. Web sayfası okuma (`web_fetch`) her alan adı için ayrıca izin ister; web araması varsayılan kapalıdır. MCP sunucularını yalnız siz tanımlarsınız.
+
+### evren resmî bir EVREN ürünü mü?
+
+Hayır. EVREN CLI • bağımsız topluluk projesi. SSYZ veya EVREN tarafından yayımlanmış resmî istemci değildir.
+
+### Hangi modellerle çalışır?
+
+Yerleşik katalogda deepseek-v4.1-flash (varsayılan), qwen3.8-flash-next, gemma-4-31b ve glm-5.3 bulunur. `evren models` listeler; `-m` bayrağı ya da `/model` ile seçilir.
+
+### Ücretli mi? Lisansı ne?
+
+evren ücretsiz indirilir ve kullanılır: derlenmiş sürümler “ücretsiz kullanım, tüm hakları saklıdır” lisansıyla dağıtılır (GitHub'daki LICENSE.txt). Model çağrıları kendi EVREN API hesabınızdan kredi harcar.

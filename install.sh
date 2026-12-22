@@ -1,5 +1,5 @@
 #!/bin/sh
-# EVREN CLI kurucu (macOS Apple Silicon, Linux x86_64/ARM64).
+# EVREN CLI kurucu (macOS Apple Silicon/Intel, Linux x86_64/ARM64; Windows: install.ps1).
 #
 #   curl -fsSL https://evrencli.github.io/install.sh | sh
 #   curl -fsSL https://evrencli.github.io/install.sh | sh -s -- --prefix /opt/evren
@@ -24,7 +24,15 @@ case "$os" in
   Darwin)
     case "$arch" in
       arm64 | aarch64) target="aarch64-apple-darwin" ;;
-      *) die "Intel Mac için bu sürümde paket yok (yalnız Apple Silicon). Tüm sürümler: https://github.com/$REPO/releases" ;;
+      x86_64)
+        # Rosetta altındaki kabukta uname x86_64 der; asıl işlemciye bakılır.
+        if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = 1 ]; then
+          target="aarch64-apple-darwin"
+        else
+          target="x86_64-apple-darwin"
+        fi
+        ;;
+      *) die "desteklenmeyen işlemci: $arch" ;;
     esac
     ;;
   Linux)
@@ -34,7 +42,7 @@ case "$os" in
       *) die "desteklenmeyen işlemci: $arch (x86_64 ve ARM64 destekleniyor)" ;;
     esac
     ;;
-  *) die "desteklenmeyen sistem: $os (macOS ve Linux destekleniyor)" ;;
+  *) die "desteklenmeyen sistem: $os (macOS ve Linux; Windows için PowerShell: irm https://evrencli.github.io/install.ps1 | iex)" ;;
 esac
 
 if have curl; then
